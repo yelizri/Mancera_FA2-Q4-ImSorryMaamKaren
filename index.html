@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+<h2>Appointment Booking Form</h2>
+
+
+<form name="myForm" onsubmit="return printSummary(event)">
+    <label for="name">Patient name</label>
+    <input type="text" id="name" required> <br>
+
+    <label for="idNUM">ID#: </label>
+    <input type="number" id="idNUM" required> <br> <br>
+
+    <label for="service">Service:</label>
+    <select id="service" required>
+        <option value="">choose a service</option>
+        <option value="Dental Check-up (PHP 850)">Dental Check-up (PHP 850)</option>
+        <option value="General Consultation (PHP 500)">General Consultation (PHP 500)</option>
+    </select> <br>
+
+    <label for="sessions">Sessions (Max of 3): </label>
+    <input type="number" id="sessions" min="1" max="3" required> <br><br>
+
+    <label for="customer">Customer Type:</label>
+    <select id="customer" required>
+        <option value="">Select Customer type</option>
+        <option value="Regular">Regular</option>
+        <option value="Senior">Senior</option>
+        <option value="PWD">PWD</option>
+        <option value="VIP">VIP</option>
+    </select> <br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+<h2>APPOINTMENT SUMMARY</h2>
+<p id="name2"></p>
+<p id="num2"></p>
+<p id="service2"></p>
+<p id="sessions2"></p>
+<p id="customer2"></p>
+
+<script>
+    function printSummary(event) {
+        event.preventDefault();
+
+        var x = document.getElementById("name").value;
+        document.getElementById("name2").innerHTML = "Name: " + x;
+        
+        var n = document.getElementById("idNUM").value;
+        document.getElementById("num2").innerHTML = "ID # " + n;
+
+        var service = document.getElementById("service").value;
+        document.getElementById("service2").innerHTML = "Service: " + service;
+
+        var sessions = document.getElementById("sessions").value;
+        document.getElementById("sessions2").innerHTML = "Sessions: " + sessions;
+
+        var customer = document.getElementById("customer").value;
+        document.getElementById("customer2").innerHTML = "Customer Type: " + customer;
+
+        return false;
+    }
+</script>
+
+
+</body>
+</html>
